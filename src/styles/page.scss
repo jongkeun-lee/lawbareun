@@ -1,0 +1,93 @@
+h2 {
+  font-size: 22rem;
+  margin-bottom: 10rem;
+  b {
+    font-family: "Noto Sans KR";
+    color: #000;
+  }
+}
+.wrap-col2 {
+  @include flex;
+  flex-wrap: wrap;
+  position: relative;
+  padding-top: 30px;
+  .wrap-txt {
+    width: 100%;
+    padding-right: 550px;
+  }
+  .wrap-img {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 500px;
+  }
+  @media only screen and (max-width: 800px) {
+    .wrap-txt {
+      padding-right: 0;
+    }
+    .wrap-img {
+      position: inherit;
+      width: 100%;
+    }
+  }
+}
+.wrap-txt {
+  font-size: 20rem;
+  line-height: 1.5em;
+  p + p {
+    margin-top: 10rem;
+  }
+  b {
+    font-family: "Noto Sans KR";
+    color: #000;
+    font-weight: 500;
+  }
+}
+.wrap-map {
+  height: 500px;
+  background-color: #ccc;
+}
+.wrap-map + .wrap-txt {
+  margin-top: 20rem;
+}
+.list-loca {
+  & > li {
+    @include flex($gap: 10px, $justify: flex-start);
+    margin-top: 10rem;
+    &::before {
+      content: "";
+      width: 20rem;
+      height: 20rem;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    &.ico-address::before {
+      @include background(
+        "ico-address.svg",
+        $position: 0 50%,
+        $size: 100% auto
+      );
+    }
+    &.ico-phone::before {
+      @include background("ico-phone.svg", $position: 0 50%, $size: 100% auto);
+    }
+    &.ico-fax::before {
+      @include background("ico-fax.svg", $position: 0 50%, $size: 100% auto);
+    }
+    &.ico-email::before {
+      @include background("ico-email.svg", $position: 0 50%, $size: 100% auto);
+    }
+  }
+}
+.hide-S {
+  display: none;
+  @media only screen and (max-width: 800px) {
+    display: unset;
+  }
+}
+.hide-L {
+  display: unset;
+  @media only screen and (max-width: 800px) {
+    display: none;
+  }
+}

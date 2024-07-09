@@ -1,0 +1,188 @@
+html {
+  font-size: 1px;
+}
+body {
+  background-color: #f7f7f7;
+  word-break: keep-all;
+  line-height: 1.2em;
+  font-family: "Pretendard", $font-family;
+  font-size: 16rem;
+  color: #333;
+}
+.container {
+  @include flex($direction: column);
+  min-height: 100vh;
+}
+header {
+  width: 100%;
+  background-color: $color-p;
+  .inner {
+    @include flex($justify: center);
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    height: 70rem;
+  }
+  h1 {
+    font-size: 25rem;
+    line-height: 1.2em;
+    font-weight: 500;
+    color: #fff;
+    b {
+      font-family: "Noto Sans KR";
+      color: $color-s;
+    }
+  }
+}
+main {
+  width: 100%;
+  min-height: calc(100vh - 160px);
+  padding: 0 20px;
+  .inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .cnb {
+    .cnb-list {
+      width: 100%;
+      @include flex($gap: 0);
+      flex-wrap: wrap;
+      & > li {
+        width: 50%;
+        height: calc(50vh - 80px);
+        padding: 30rem;
+        @media only screen and (max-width: 800px) {
+          width: 100%;
+          padding: 20rem;
+        }
+        .cnb-list-inner {
+          width: 100%;
+          height: 100%;
+          color: #fff;
+          font-size: 18rem;
+          line-height: 1.3em;
+          @include flex;
+          dl {
+            @include flex($direction: column, $gap: 10rem);
+            width: 100%;
+            & > dt {
+              h2 {
+                font-size: 22rem;
+                position: relative;
+                &::after {
+                  content: "";
+                  display: block;
+                  width: 100%;
+                  height: 3px;
+                  background-color: #fff;
+                  @include position($top: 25px);
+                }
+              }
+            }
+            & > dd {
+              .box-txt {
+                background-color: rgba($color: #000, $alpha: 0.5);
+                border-radius: 10rem;
+                padding: 10rem 10rem;
+                ul > li {
+                  margin-top: 5rem;
+                  span {
+                    font-size: 12rem;
+                  }
+                }
+              }
+              .btn-s {
+                margin-top: 10rem;
+              }
+            }
+          }
+        }
+        &:nth-child(1) {
+          @include background("bg-cnb1.jpg");
+          .cnb-list-inner {
+            padding-top: 15%;
+          }
+        }
+        &:nth-child(2) {
+          @include background("bg-cnb2.jpg");
+          background-position: right top;
+          .cnb-list-inner {
+            padding-left: 10%;
+            @media only screen and (max-width: 800px) {
+              padding-left: 0;
+            }
+            dl {
+              align-items: flex-start;
+            }
+          }
+        }
+        &:nth-child(3) {
+          @include background("bg-cnb3.png");
+          background-position: right top;
+          background-size: contain;
+          background-color: #fff;
+          .cnb-list-inner {
+            align-items: flex-end;
+            dl {
+              align-items: flex-start;
+              & > dt {
+                h2 {
+                  color: #333;
+                  text-shadow: 2px 2px 5px #f7f7f7;
+                  &::after {
+                    background-color: #333;
+                  }
+                }
+              }
+            }
+          }
+        }
+        &:nth-child(4) {
+          @include background("bg-cnb4.jpg");
+          .cnb-list-inner {
+            padding-top: 10%;
+            dl {
+              & > dd {
+                text-align: center;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+footer {
+  width: 100%;
+  background-color: $color-p;
+  .inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    @include flex;
+    height: 50rem;
+    color: #fff;
+  }
+  .btn-naverBlog {
+    @include flex($gap: 10px);
+    &::before {
+      content: "";
+      @include background("ico-blog.png", $position: 0 50%, $size: 100% auto);
+      width: 24px;
+      height: 24px;
+      display: inline-block;
+    }
+  }
+}
+.btn-s {
+  padding: 0 10rem;
+  height: 24rem;
+  background-color: $color-s;
+  border-radius: 30rem;
+  font-size: 14rem;
+  color: #333;
+  &::after {
+    content: ">";
+    margin-left: 5px;
+  }
+}

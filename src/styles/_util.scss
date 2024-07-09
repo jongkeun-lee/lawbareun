@@ -1,0 +1,100 @@
+/* variables */
+$font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+  Oxygen-Sans, Ubuntu, Cantarell, "Apple Color Emoji", "Segoe UI Emoji",
+  "Segoe UI Symbol", "Helvetica Neue", sans-serif;
+$color-p: #3e465b;
+$color-s: #dfd0b8;
+
+/* mixin */
+@mixin position($position: absolute, $top: 0, $left: 0) {
+  position: $position;
+  top: $top;
+  left: $left;
+}
+@mixin positionX50 {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+@mixin positionY50 {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+}
+@mixin positionXY50 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@mixin background(
+  $image: null,
+  $position: 50% 50%,
+  $repeat: no-repeat,
+  $size: cover,
+  $color: transparent
+) {
+  background-color: $color;
+  background-image: url("/assets/images/#{$image}");
+  background-position: $position;
+  background-repeat: $repeat;
+  background-size: $size;
+}
+@mixin backgroundS($position: 50% 50%, $repeat: no-repeat, $size: cover) {
+  background-position: $position;
+  background-repeat: $repeat;
+  background-size: $size;
+}
+
+@mixin linear-gradient($direction, $color1, $color2) {
+  background: linear-gradient($direction, $color1, $color2);
+}
+
+@mixin grid($columns: 2, $gap: 20rem) {
+  display: grid;
+  grid-template-columns: repeat($columns, 1fr);
+  gap: $gap;
+}
+
+@mixin flex(
+  $direction: row,
+  $justify: space-between,
+  $align: center,
+  $gap: 20rem
+) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+  gap: $gap;
+}
+@mixin flex-col($gap: 20rem) {
+  display: flex;
+  flex-direction: column;
+  gap: $gap;
+}
+@mixin flex-collist($gap: 20rem) {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: $gap;
+}
+
+$mobile-max: 480px;
+$tablet-max: 768px;
+$desktop-max: 1024px;
+@mixin respond-to($min, $max) {
+  @media only screen and (max-width: $max) {
+    @content;
+  }
+  @media only screen and (min-width: $min) and (max-width: $max) {
+    @content;
+  }
+  @media only screen and (min-width: $min) {
+    @content;
+  }
+}
