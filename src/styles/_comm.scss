@@ -24,13 +24,22 @@ header {
     height: 70rem;
   }
   h1 {
-    font-size: 25rem;
+    font-size: 30rem;
     line-height: 1.2em;
     font-weight: 500;
     color: #fff;
     b {
       font-family: "Noto Sans KR";
       color: $color-s;
+    }
+    a {
+      @include flex($gap: 10rem);
+      &::before {
+        content: "";
+        width: 40rem;
+        height: 40rem;
+        @include background("logo.png");
+      }
     }
   }
 }
@@ -41,6 +50,7 @@ main {
   .inner {
     max-width: 1200px;
     margin: 0 auto;
+    position: relative;
   }
   .cnb {
     .cnb-list {
@@ -184,5 +194,20 @@ footer {
   &::after {
     content: ">";
     margin-left: 5px;
+  }
+}
+.wrap-tbl {
+  table {
+    th,
+    td {
+      border: #333 solid 1px;
+      padding: 5rem;
+    }
+    th {
+      background-color: #eee;
+    }
+    td {
+      background-color: #fff;
+    }
   }
 }

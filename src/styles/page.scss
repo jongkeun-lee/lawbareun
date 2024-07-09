@@ -77,6 +77,123 @@ h2 {
     &.ico-email::before {
       @include background("ico-email.svg", $position: 0 50%, $size: 100% auto);
     }
+    &.ico-blog::before {
+      @include background("ico-blog.png", $position: 0 50%, $size: 100% auto);
+    }
+  }
+}
+.nav-busi {
+  border: $color-p solid 1px;
+  border-radius: 10rem;
+  padding: 10rem;
+  background-color: #fff;
+  font-size: 20rem;
+  font-weight: 500;
+  li {
+    margin-top: 15rem;
+    a {
+      @include flex($justify: flex-start, $gap: 5rem);
+      color: #666;
+      &::after {
+        content: "▶";
+      }
+      &:hover {
+        color: #000;
+      }
+    }
+  }
+}
+.wrap-busi {
+  padding-top: 50rem;
+  padding-right: 320rem;
+  @media only screen and (max-width: 900px) {
+    padding-right: 0;
+  }
+  h3 {
+    font-size: 20rem;
+    @include flex($justify: flex-start, $gap: 5rem);
+    &::before {
+      content: "◎";
+    }
+  }
+  .wrap-txt {
+    margin-top: 10rem;
+    font-size: 18rem;
+    line-height: 1.5em;
+    u {
+      text-decoration: underline;
+    }
+  }
+  .wrap-tbl {
+    padding: 10rem 0;
+  }
+}
+.aside-right {
+  position: fixed;
+  right: calc(50vw - 600px);
+  bottom: 60px;
+  width: 300px;
+  .wrap-info {
+    background-color: $color-s;
+    padding: 15rem;
+    border-radius: 10rem;
+    h3 {
+      font-size: 18rem;
+      line-height: 1.2em;
+      font-weight: 500;
+      color: #fff;
+      border-bottom: #fff solid 1px;
+      padding-bottom: 10rem;
+      @include flex($justify: flex-start, $gap: 10rem);
+      &::before {
+        content: "";
+        width: 20rem;
+        height: 20rem;
+        @include background("logo.png");
+      }
+      b {
+        font-family: "Noto Sans KR";
+      }
+    }
+  }
+  .wrap-btn {
+    margin-top: 10rem;
+    a {
+      background-color: $color-s;
+      color: #fff;
+      font-size: 11rem;
+      border: #fff solid 1px;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      text-align: center;
+      position: relative;
+      &::before {
+        content: "";
+        width: 20rem;
+        height: 20rem;
+        display: block;
+        @include background("ico-top.svg");
+        @include positionXY50;
+      }
+    }
+  }
+  @media only screen and (max-width: 1200px) {
+    right: 20px;
+  }
+  @media only screen and (max-width: 900px) {
+    right: 20px;
+    bottom: 60px;
+    width: 40px;
+    padding: 0;
+    .wrap-info {
+      display: none;
+    }
+    .wrap-btn {
+      margin-top: 0;
+      text-align: center;
+      font-size: 12rem;
+    }
   }
 }
 .hide-S {
