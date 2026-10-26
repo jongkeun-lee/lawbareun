@@ -5,7 +5,7 @@ function Busi() {
       <nav className="nav-busi">
         <ol>
           <li><a href="#busi1">① 상속/상속포기/한정승인</a></li>
-          <li><a href="#busi2">② 민사소송 (지급명령, 내용증명, 소장, 답변서, 준비서면)</a></li>
+          <li><a href="#busi2">② 민사소송 (지급명령, 소장, 답변서, 준비서면)</a></li>
           <li><a href="#busi3">③ 민사집행 (가압류, 가처분, 채권압류 및 추심, 전부명령)</a></li>
           <li><a href="#busi4">④ 개인회생/파산</a></li>
           <li><a href="#busi5">⑤ 공탁/경매</a></li>
