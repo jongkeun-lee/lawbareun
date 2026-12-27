@@ -2,9 +2,11 @@ import React from 'react';
 import { BrowserRouter, Link } from 'react-router-dom';
 import Router from "./Router";
 
+const basename = process.env.PUBLIC_URL || '/';
+
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={basename}>
       <div className="container">
         <header>
           <div className="inner">
