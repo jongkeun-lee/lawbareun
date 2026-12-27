@@ -1,9 +1,12 @@
 import React, { useEffect } from "react";
 
-const { kakao } = window;
-
 function Loca() {
   useEffect(() => {
+    const kakao = window.kakao;
+    if (!kakao || !kakao.maps) {
+      return;
+    }
+
     const container = document.getElementById('map');
     const options = {
       center: new kakao.maps.LatLng(37.48453959378652, 127.12233207390916),
